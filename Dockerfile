@@ -1,9 +1,9 @@
-FROM node:22-alpine
+FROM node:26-alpine
 
 WORKDIR /opt/app
 
-# Enable Corepack and use pnpm
-RUN corepack enable && corepack prepare pnpm@latest --activate
+# Enable pnpm via npm
+RUN npm install -g pnpm
 
 COPY ./package.json ./pnpm-lock.yaml ./
 
